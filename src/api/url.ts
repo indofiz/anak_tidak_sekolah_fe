@@ -1,7 +1,6 @@
 export const baseUrl = 'https://ats.production.pangkalpinangkota.go.id/v1/'
 
-export const requestOTP = baseUrl + 'otp/request'
-export const validateOTP = baseUrl + 'otp/validate'
+export const loginOperator = baseUrl + 'operator/login'
 export const logout = baseUrl + 'otp/logout'
 export const checkToken = baseUrl + 'otp/check-token'
 

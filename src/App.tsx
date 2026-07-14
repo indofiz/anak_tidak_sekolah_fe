@@ -13,7 +13,6 @@ import SpinnerLoader, { SuspenseLoaderSection } from './loader-suspense'
 // LAZY LOAD
 const Homepage = React.lazy(() => import('./pages/homepage'))
 const DashboardPage = React.lazy(() => import('./pages/dashboard'))
-const OtpPage = React.lazy(() => import('./pages/otp-page'))
 const LoginPage = React.lazy(() => import('./pages/login'))
 const Dashboard = React.lazy(() => import('./features/dashboard/beranda'))
 const ProfilePage = React.lazy(() => import('./features/dashboard/profile'))
@@ -63,10 +62,6 @@ const router = createBrowserRouter([
             {
                 path: 'login',
                 element: <LoginPage />,
-            },
-            {
-                path: 'otp',
-                element: <OtpPage />,
             },
             {
                 path: 'dashboard',

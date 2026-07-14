@@ -1,35 +1,16 @@
-import { logout, requestOTP, validateOTP } from './url'
+import { logout, loginOperator } from './url'
 
 export interface ErrorResponse {
     message: string
 }
 
-export interface SendOTPResponse {
-    status: number
-    message: string
+export interface LoginRequest {
+    username: string
+    pin: string
 }
 
-export const sendOTPRequest = async (
-    mobile: string
-): Promise<SendOTPResponse> => {
-    const formData = new FormData()
-    formData.append('mobile', mobile)
-
-    const response = await fetch(requestOTP, {
-        method: 'POST',
-        body: formData,
-    })
-
-    if (!response.ok) {
-        const error: ErrorResponse = await response.json()
-        throw new Error(error.message || 'Failed to send OTP')
-    }
-
-    return response.json()
-}
-
-export interface VerifyOTPResponse {
-    status: number
+export interface LoginResponse {
+    status: number | string
     message: string
     data?: {
         nama_lengkap: string
@@ -40,27 +21,27 @@ export interface VerifyOTPResponse {
     }
 }
 
-export interface VerifyOTPRequest {
-    mobile: string
-    otp: string
-}
+export const loginRequest = async (
+    data: LoginRequest
+): Promise<LoginResponse> => {
+    const body = new URLSearchParams()
+    body.append('username', data.username)
+    body.append('pin', data.pin)
 
-export const verifyOTP = async (
-    data: VerifyOTPRequest
-): Promise<VerifyOTPResponse> => {
-    const formData = new FormData()
-    formData.append('mobile', data.mobile)
-    formData.append('otp', data.otp)
-
-    const response = await fetch(validateOTP, {
+    const response = await fetch(loginOperator, {
         method: 'POST',
-        body: formData,
+        headers: {
+            'Content-Type': 'application/x-www-form-urlencoded',
+        },
+        body,
     })
 
-    const responseData = await response.json()
+    const responseData: LoginResponse = await response.json()
 
-    if (!response.ok) {
-        throw new Error(responseData.message || 'OTP verification failed')
+    // Kolom yang kosong dijawab HTTP 200 dengan status "failed", jadi
+    // response.ok saja tidak cukup untuk membedakan sukses dan gagal.
+    if (!response.ok || !responseData.data?.token) {
+        throw new Error(responseData.message || 'Login gagal')
     }
 
     return responseData
